@@ -1,0 +1,29 @@
+python -m venv env
+env\Steps\activate
+pip install django
+Django-admin startproject project_name
+cd project_name
+python manage.py startapp app_name
+---> in settings.py add app_name in INSTALLED_APPS list
+python manage.py migrate
+
+In Vievs.py from 
+---> django.shortcuts import render
+---> from django.http import HttpResponse
+---> def function_name(request):
+---> return HttpResponce("What you will se on the page")
+
+create urls.py in application folder
+-->from django.urls import path
+-->from . import views
+-->Urlpattern = [ path("LOCATION"), vievs.(function_name in views), name =('LOCATION') , ]
+
+
+In main Urls.py 
+---> from django.contrib import admin
+--->from django.urls import path, include
+
+--->urlpatterns = [ path('admin/', admin.site.urls),
+    path('app_name', include('app_name.urls')),]
+
+---> pyhton manage.py runserver
